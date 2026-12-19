@@ -65,6 +65,21 @@ p{font-size:clamp(1.05rem,2.6vw,1.35rem);line-height:1.85;color:var(--muted);max
 footer{padding:28px;text-align:center;color:#8f829f;font: .65rem Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;background:#090812}
 .sound{position:fixed;right:16px;bottom:16px;z-index:150;width:46px;height:46px;border-radius:50%;border:1px solid rgba(238,228,255,.48);background:rgba(23,19,43,.7);color:#fff;font-size:1.15rem;cursor:pointer;backdrop-filter:blur(10px);transition:.3s;display:grid;place-items:center;padding:0}
 .sound:hover{background:rgba(209,190,255,.25);border-color:#fff}
+.heart-wrap{width:min(94vw,560px);margin:34px auto 0}
+.heart{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;transform-origin:50% 60%;animation:beat 2.8s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+.tile{aspect-ratio:1;padding:0;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.07);cursor:pointer;position:relative;transition:transform .3s,box-shadow .3s,border-color .3s;box-shadow:0 6px 18px #0006;color:#c6b7e9;font-size:1.1rem}
+.tile:hover,.tile:focus-visible{transform:scale(1.12);z-index:3;border-color:#fff;outline:none}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}
+.tile.empty{cursor:default;display:grid;place-items:center}
+.tile.gap{visibility:hidden;pointer-events:none}
+#lightbox{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:20px;background:rgba(9,8,18,.93);backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;cursor:pointer}
+#lightbox.open{opacity:1;visibility:visible}
+#lightbox figure{margin:0;text-align:center;max-width:min(94vw,820px);transform:scale(.55);transition:transform .5s cubic-bezier(.2,.9,.3,1.15)}
+#lightbox.open figure{transform:scale(1)}
+#lightbox img{max-width:100%;max-height:76vh;display:block;margin:0 auto;border:10px solid rgba(255,255,255,.1);box-shadow:0 22px 70px #000a}
+#lightbox figcaption{margin-top:14px;font-style:italic;color:#f4eaff;font-size:1.05rem;line-height:1.6}
+.lb-x{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(238,228,255,.5);background:rgba(255,255,255,.08);color:#fff;font-size:1.1rem;cursor:pointer;padding:0}
 body.locked{overflow:hidden}
 #lock{position:fixed;inset:0;z-index:100;display:grid;place-items:center;text-align:center;padding:24px;background:radial-gradient(ellipse at 50% 70%,#46366a 0%,#17132b 45%,#090812 100%);transition:opacity 1.2s,visibility 1.2s;overflow-y:auto}
 #lock.gone{opacity:0;visibility:hidden;pointer-events:none}
@@ -169,6 +184,17 @@ body.locked{overflow:hidden}
     <h2>Those dreamy eyes.</h2>
     <p>There are a thousand things I could say, but sometimes I just remember your eyes and the way that first night felt.</p>
     <p>I want you to feel respected, comfortable, and safe being yourself around me. That matters to me more than finding perfect words.</p>
+    <button class="btn" onclick="goTo('heart-gallery')">Our memories, in a heart</button>
+  </div>
+</section>
+
+<section class="scene memory-scene" id="heart-gallery">
+  <div class="scene-inner reveal">
+    <div class="kicker">Scene four · Our little heart</div>
+    <h2>Every memory,<br>one heart.</h2>
+    <p>Touch a memory to see it up close.</p>
+    <div class="heart-wrap"><div class="heart" id="heart"></div></div>
+    <p class="caption">Each one is a little piece of my heart.</p>
     <button class="btn" onclick="goTo('final-garden')">Let's reach the garden</button>
   </div>
 </section>
@@ -193,6 +219,13 @@ body.locked{overflow:hidden}
     <button class="btn" onclick="goTo('opening')">Watch our little film again</button>
   </div>
 </section>
+<div id="lightbox" aria-hidden="true">
+  <button class="lb-x" aria-label="Close photo">✕</button>
+  <figure>
+    <img id="lbImg" alt="">
+    <figcaption id="lbCap"></figcaption>
+  </figure>
+</div>
 <footer>Made with care · A garden of memories for Kanmani</footer>
 <script>
 function goTo(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});}
@@ -270,6 +303,66 @@ openBtn.addEventListener('click',()=>{
   window.scrollTo(0,0);
   startMusic();
 });
+
+/* ---- Heart photo gallery ---- */
+/* Each line is ['photo path','caption']. Put text in the quotes after the photo to show a caption
+   when she taps it, or leave '' for none. Move lines up or down to change where a photo sits in the heart
+   (it fills the heart from the top-left to the bottom point). The heart has 20 spots. */
+const MEMORIES=[
+  ['assets/memory1.jpg',''],
+  ['assets/memory2.jpg',''],
+  ['assets/memory3.jpg',''],
+  ['assets/memory4.jpg',''],
+  ['assets/memory5.jpg',''],
+  ['assets/memory6.jpg',''],
+  ['assets/memory7.jpg',''],
+  ['assets/memory8.jpg',''],
+  ['assets/memory9.jpg',''],
+  ['assets/memory10.jpg',''],
+  ['assets/memory11.jpg',''],
+  ['assets/memory12.jpg',''],
+  ['assets/memory13.jpg',''],
+  ['assets/memory14.jpg',''],
+  ['assets/memory15.jpg',''],
+  ['assets/memory16.jpg',''],
+  ['assets/memory17.jpg',''],
+  ['assets/memory18.jpg',''],
+  ['assets/memory19.jpg',''],
+  ['assets/memory20.jpg','']
+];
+const HEART_MASK=[0,1,1,0,1,1,0, 1,1,1,1,1,1,1, 0,1,1,1,1,1,0, 0,0,1,1,1,0,0, 0,0,0,1,0,0,0];
+(function(){
+  const heart=document.getElementById('heart');
+  const lb=document.getElementById('lightbox');
+  const lbImg=document.getElementById('lbImg');
+  const lbCap=document.getElementById('lbCap');
+  let n=0;
+  function markEmpty(t){t.classList.add('empty');t.disabled=true;t.textContent='🤍';}
+  HEART_MASK.forEach(cell=>{
+    const t=document.createElement('button');
+    t.type='button';
+    if(!cell){t.className='tile gap';t.disabled=true;t.setAttribute('aria-hidden','true');heart.appendChild(t);return;}
+    t.className='tile';
+    const m=MEMORIES[n++];
+    if(!m){markEmpty(t);heart.appendChild(t);return;}
+    const img=new Image();
+    img.alt=m[1]||'A memory of us';
+    img.loading='lazy';
+    img.onerror=()=>markEmpty(t);
+    img.src=m[0];
+    t.appendChild(img);
+    t.addEventListener('click',()=>openLB(m));
+    heart.appendChild(t);
+  });
+  function openLB(m){
+    lbImg.src=m[0];lbImg.alt=m[1]||'A memory of us';
+    lbCap.textContent=m[1]||'';lbCap.style.display=m[1]?'block':'none';
+    lb.classList.add('open');lb.setAttribute('aria-hidden','false');
+  }
+  function closeLB(){lb.classList.remove('open');lb.setAttribute('aria-hidden','true');}
+  lb.addEventListener('click',closeLB);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLB();});
+})();
 
 /* ---- Visuals ---- */
 const stars=document.getElementById('stars');
