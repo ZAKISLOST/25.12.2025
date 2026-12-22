@@ -92,6 +92,16 @@ body.locked{overflow:hidden}
 .petals-fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:120}
 .petal{position:absolute;top:-30px;width:12px;height:16px;border-radius:70% 0 70% 0;background:linear-gradient(135deg,#ffe0ee,#ff8fbd);opacity:.8;animation:fall linear infinite}
 @keyframes fall{to{transform:translate3d(var(--dx),112vh,0) rotate(540deg)}}
+.ask{margin:34px auto 0}
+.ask-q{font-size:clamp(1.8rem,6vw,3rem);margin:18px 0}
+.ask-btns{position:relative;display:flex;gap:20px;justify-content:center;align-items:center;min-height:96px;flex-wrap:wrap}
+.btn.yes{background:rgba(255,150,205,.38);border-color:#fff;font-size:.85rem;padding:16px 36px}
+.btn.no{transition:transform .28s ease}
+.ask-yes{display:none}
+.ask.done .ask-btns,.ask.done #askHint{display:none}
+.ask.done .ask-yes{display:block;animation:fade .8s}
+.burst{position:fixed;bottom:-40px;z-index:130;pointer-events:none;animation:rise linear forwards}
+@keyframes rise{to{transform:translate3d(var(--dx),-118vh,0) rotate(var(--r));opacity:0}}
 @media(prefers-reduced-motion:reduce){.petals-fx{display:none}*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -219,6 +229,21 @@ body.locked{overflow:hidden}
     <div class="rule"></div>
     <p>I love you so much, Kanmani. Even if you're upset with me for a long, long time, I don't want that to turn into hate from my side. I will still wish you gentleness, happiness, and the feeling of being safe and respected.</p>
     <p>Thank you for becoming part of a night — and a story — I'll always remember.</p>
+
+    <div class="ask" id="ask">
+      <div class="rule"></div>
+      <h2 class="ask-q">Will you keep making<br>memories with me?</h2>
+      <div class="ask-btns" id="askBtns">
+        <button class="btn yes" id="yesBtn">Yes 🤍</button>
+        <button class="btn no" id="noBtn">No</button>
+      </div>
+      <p class="small" id="askHint"></p>
+      <div class="ask-yes" id="askYes">
+        <p class="caption">Then it's a promise. 🤍</p>
+        <p>I'll keep collecting moments with you — the quiet ones, the silly ones, and every one in between.</p>
+        <p>Now go tell me your answer. I'm waiting. 🌸</p>
+      </div>
+    </div>
     <div class="plumeria" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b></b></div>
     <div class="kicker">For you, always · 🤍</div>
     <button class="btn" onclick="goTo('opening')">Watch our little film again</button>
@@ -314,26 +339,26 @@ openBtn.addEventListener('click',()=>{
    when she taps it, or leave '' for none. Move lines up or down to change where a photo sits in the heart
    (it fills the heart from the top-left to the bottom point). The heart has 20 spots. */
 const MEMORIES=[
-  ['assets/memory1.jpg',''],
-  ['assets/memory2.jpg',''],
-  ['assets/memory3.jpg',''],
-  ['assets/memory4.jpg',''],
-  ['assets/memory5.jpg',''],
-  ['assets/memory6.jpg',''],
-  ['assets/memory7.jpg',''],
-  ['assets/memory8.jpg',''],
-  ['assets/memory9.jpg',''],
-  ['assets/memory10.jpg',''],
-  ['assets/memory11.jpg',''],
-  ['assets/memory12.jpg',''],
-  ['assets/memory13.jpg',''],
-  ['assets/memory14.jpg',''],
-  ['assets/memory15.jpg',''],
-  ['assets/memory16.jpg',''],
-  ['assets/memory17.jpg',''],
-  ['assets/memory18.jpg',''],
-  ['assets/memory19.jpg',''],
-  ['assets/memory20.jpg','']
+  ['assets/memory1.jpg','The road lined with purple petals'],
+  ['assets/memory2.jpg','You, with a heart on it'],
+  ['assets/memory3.jpg','Our night, with the world rushing past'],
+  ['assets/memory4.jpg','The day my hair became a garden'],
+  ['assets/memory5.jpg','A pink flower, a quiet smile'],
+  ['assets/memory6.jpg','Sunset by the sea'],
+  ['assets/memory7.jpg','A tiny smile I kept on my hand'],
+  ['assets/memory8.jpg','Your name, riding with me everywhere'],
+  ['assets/memory9.jpg','A little flower on the shore'],
+  ['assets/memory10.jpg','Walking under the lights'],
+  ['assets/memory11.jpg','How I imagine us, years from now'],
+  ['assets/memory12.jpg','Us, side by side'],
+  ['assets/memory13.jpg','You and the tiny white flowers'],
+  ['assets/memory14.jpg','The flowers you carried'],
+  ['assets/memory15.jpg','The little notes I wrote for you'],
+  ['assets/memory16.jpg','Your pink umbrella'],
+  ['assets/memory17.jpg','The little panda that lit up our night'],
+  ['assets/memory18.jpg','Take my hand, take my whole heart too'],
+  ['assets/memory19.jpg','Our colorful little clay night'],
+  ['assets/memory20.jpg','The path I would walk with you forever']
 ];
 const HEART_MASK=[0,1,1,0,1,1,0, 1,1,1,1,1,1,1, 0,1,1,1,1,1,0, 0,0,1,1,1,0,0, 0,0,0,1,0,0,0];
 (function(){
@@ -367,6 +392,41 @@ const HEART_MASK=[0,1,1,0,1,1,0, 1,1,1,1,1,1,1, 0,1,1,1,1,1,0, 0,0,1,1,1,0,0, 0,
   function closeLB(){lb.classList.remove('open');lb.setAttribute('aria-hidden','true');}
   lb.addEventListener('click',closeLB);
   document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLB();});
+})();
+
+/* ---- The question (the No button runs away) ---- */
+(function(){
+  const ask=document.getElementById('ask');if(!ask)return;
+  const yes=document.getElementById('yesBtn'),no=document.getElementById('noBtn');
+  const hint=document.getElementById('askHint'),box=document.getElementById('askBtns');
+  const lines=["Hmm, that button seems shy 😌","Try again?","Are you sure? 🥺","It really doesn't want to be pressed…","Okay, last chance 🥹","Fine, fine…"];
+  let dodges=0,last=0;
+  function dodge(e){
+    if(no.dataset.yes)return;
+    const now=Date.now();if(now-last<350)return;last=now;
+    if(e&&e.cancelable)e.preventDefault();
+    dodges++;
+    if(dodges>=7){no.textContent='Yes 🤍';no.dataset.yes='1';no.dataset.ready=String(now+900);no.style.transform='none';hint.textContent="I knew you'd come around 😌";return;}
+    const w=box.getBoundingClientRect().width;
+    const dx=(Math.random()*2-1)*Math.max(20,Math.min(130,w/2-50)),dy=(Math.random()*2-1)*55;
+    no.style.transform='translate('+dx+'px,'+dy+'px)';
+    hint.textContent=lines[Math.min(dodges-1,lines.length-1)];
+  }
+  no.addEventListener('pointerenter',dodge);
+  no.addEventListener('touchstart',dodge,{passive:false});
+  no.addEventListener('click',e=>{if(no.dataset.yes){if(Date.now()<+no.dataset.ready)return;say();}else dodge(e);});
+  yes.addEventListener('click',say);
+  function say(){
+    ask.classList.add('done');
+    const em=['🤍','🌸','✨','🤍','🌸'];
+    for(let i=0;i<40;i++){
+      const b=document.createElement('span');b.className='burst';b.textContent=em[i%em.length];
+      b.style.left=(Math.random()*100)+'%';b.style.fontSize=(1+Math.random()*1.2)+'rem';
+      b.style.setProperty('--dx',(Math.random()*120-60)+'px');b.style.setProperty('--r',(Math.random()*360-180)+'deg');
+      b.style.animationDuration=(3+Math.random()*3)+'s';b.style.animationDelay=(Math.random()*1.2)+'s';
+      document.body.appendChild(b);setTimeout(()=>b.remove(),7500);
+    }
+  }
 })();
 
 /* ---- Falling petals ---- */
