@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#100d20">
+<meta name="theme-color" content="#241a45">
 <title>For Kanmani — A Garden of Memories</title>
 <style>
 :root{
-  --night:#100d20; --deep:#17132b; --purple:#b9a2ef; --lav:#ded2ff;
-  --white:#fffdf8; --muted:#d4cce2; --blue:#8dbbc9; --gold:#f5dfaa;
+  --night:#241a45; --deep:#2f2257; --purple:#ffb3d1; --lav:#ffd9ea;
+  --white:#fffdf8; --muted:#f3e6f5; --blue:#a9b8ff; --gold:#ffe3b8;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -16,29 +16,29 @@ body{margin:0;background:var(--night);color:var(--white);font-family:Georgia,"Ti
 button{font:inherit}
 #progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,#fff,var(--purple),var(--blue));z-index:20}
 .scene{min-height:100svh;position:relative;display:grid;place-items:center;padding:76px 22px;overflow:hidden;isolation:isolate}
-.scene:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 35%,rgba(113,86,161,.18),transparent 55%);z-index:-2}
+.scene:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 35%,rgba(255,150,205,.18),transparent 60%);z-index:-1}
 .scene-inner{width:min(900px,100%);text-align:center;position:relative;z-index:2}
-.kicker{font:600 .68rem/1.5 Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#c6b7e9}
+.kicker{font:600 .68rem/1.5 Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#ffc6e0}
 h1,h2,p{font-weight:400}
 h1{font-size:clamp(3rem,10vw,7.4rem);line-height:.95;margin:18px 0;color:#fffdf8}
 h2{font-size:clamp(2.2rem,7vw,5rem);line-height:1.04;margin:16px 0 24px}
 p{font-size:clamp(1.05rem,2.6vw,1.35rem);line-height:1.85;color:var(--muted);max-width:690px;margin:16px auto}
 .small{font-size:.95rem;color:#bcb1ce}
 .rule{height:1px;width:64px;background:linear-gradient(90deg,transparent,var(--purple),transparent);margin:26px auto}
-.btn{border:1px solid rgba(238,228,255,.48);background:rgba(255,255,255,.06);color:#fff;border-radius:999px;padding:14px 25px;letter-spacing:.08em;font:600 .72rem Arial,sans-serif;text-transform:uppercase;cursor:pointer;transition:.3s;margin-top:24px;backdrop-filter:blur(10px)}
-.btn:hover{background:rgba(209,190,255,.18);transform:translateY(-2px);border-color:#fff}
-.hint{font: .68rem Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#b6a9ce;margin-top:18px}
-.hero{background:linear-gradient(180deg,rgba(9,8,17,.28),rgba(13,10,26,.88)),url("assets/first-meeting.jpeg") center/cover}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#100d20 0%,transparent 55%);z-index:-1}
+.btn{border:1px solid rgba(255,220,240,.6);background:rgba(255,255,255,.10);color:#fff;border-radius:999px;padding:14px 25px;letter-spacing:.08em;font:600 .72rem Arial,sans-serif;text-transform:uppercase;cursor:pointer;transition:.3s;margin-top:24px;backdrop-filter:blur(10px)}
+.btn:hover{background:rgba(255,170,215,.28);transform:translateY(-2px);border-color:#fff}
+.hint{font: .68rem Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#f0d3ec;margin-top:18px}
+.hero{background:linear-gradient(180deg,rgba(90,50,130,.30),rgba(36,26,69,.88)),url("assets/first-meeting.jpeg") center/cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#241a45 0%,transparent 55%);z-index:-1}
 .hero .scene-inner{padding-top:24vh}
 .hero h1{font-style:italic;text-shadow:0 3px 28px #000}
 .date{font: .75rem Arial,sans-serif;letter-spacing:.32em;color:#eee1c6;text-transform:uppercase}
-.moon{position:absolute;top:10%;right:13%;width:74px;height:74px;border-radius:50%;background:#fff4d7;box-shadow:0 0 45px 14px rgba(255,242,208,.18);opacity:.82}
+.moon{position:absolute;top:10%;right:13%;width:74px;height:74px;border-radius:50%;background:#fff0e4;box-shadow:0 0 50px 16px rgba(255,190,225,.28);opacity:.85}
 .stars,.petals{position:absolute;inset:0;pointer-events:none;z-index:1}
 .star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.7;animation:twinkle 3s infinite ease-in-out}
 @keyframes twinkle{50%{opacity:.15;transform:scale(.5)}}
 .plumeria{width:76px;height:76px;position:relative;margin:24px auto;animation:sway 5s ease-in-out infinite}
-.plumeria i{position:absolute;left:50%;top:50%;width:29px;height:43px;background:linear-gradient(160deg,#fff 10%,#f8f3e8 78%,#e9e1d5);border-radius:70% 70% 55% 55%;transform-origin:50% 90%;box-shadow:0 2px 7px #0002}
+.plumeria i{position:absolute;left:50%;top:50%;width:29px;height:43px;background:linear-gradient(160deg,#fff4fa 5%,#ffc2dc 58%,#ff8fbd);border-radius:70% 70% 55% 55%;transform-origin:50% 90%;box-shadow:0 0 14px rgba(255,170,215,.55)}
 .plumeria i:nth-child(1){transform:translate(-50%,-90%) rotate(0deg)}
 .plumeria i:nth-child(2){transform:translate(-50%,-90%) rotate(72deg)}
 .plumeria i:nth-child(3){transform:translate(-50%,-90%) rotate(144deg)}
@@ -49,9 +49,9 @@ p{font-size:clamp(1.05rem,2.6vw,1.35rem);line-height:1.85;color:var(--muted);max
 .photo-frame{width:min(570px,92vw);margin:32px auto 0;padding:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);box-shadow:0 22px 70px #0008;transform:rotate(-1deg)}
 .photo-frame img{display:block;width:100%;max-height:68vh;object-fit:contain;background:#08070d}
 .caption{font-style:italic;color:#f4eaff}
-.memory-scene{background:radial-gradient(ellipse at 50% 20%,#29394b 0%,#17152c 48%,#100d20 100%)}
-.story-scene{background:linear-gradient(150deg,#17122d,#101326 70%,#0d1722)}
-.final-scene{background:radial-gradient(ellipse at 50% 75%,#46366a 0%,#17132b 45%,#090812 100%)}
+.memory-scene{background:linear-gradient(180deg,rgba(36,26,69,.74),rgba(78,40,104,.58)),url("assets/theme-bg.jpg") center/cover}
+.story-scene{background:linear-gradient(160deg,rgba(40,28,82,.80),rgba(120,58,118,.50)),url("assets/theme-bg.jpg") 30% center/cover}
+.final-scene{background:radial-gradient(ellipse at 50% 85%,rgba(255,140,190,.40),transparent 62%),linear-gradient(180deg,rgba(36,26,69,.62),rgba(58,30,92,.84)),url("assets/theme-bg.jpg") 70% center/cover}
 .final-scene .scene-inner{padding:60px 0}
 .garden{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:30px auto;max-width:540px}
 .garden .plumeria{margin:10px;transform:scale(.78)}
@@ -62,7 +62,7 @@ p{font-size:clamp(1.05rem,2.6vw,1.35rem);line-height:1.85;color:var(--muted);max
 .hidden-note{border:1px solid rgba(230,218,255,.3);padding:22px;border-radius:18px;max-width:520px;margin:24px auto;background:rgba(255,255,255,.045);display:none}
 .hidden-note.open{display:block;animation:fade .7s}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-footer{padding:28px;text-align:center;color:#8f829f;font: .65rem Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;background:#090812}
+footer{padding:28px;text-align:center;color:#c9b3d6;font: .65rem Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;background:#1c1438}
 .sound{position:fixed;right:16px;bottom:16px;z-index:150;width:46px;height:46px;border-radius:50%;border:1px solid rgba(238,228,255,.48);background:rgba(23,19,43,.7);color:#fff;font-size:1.15rem;cursor:pointer;backdrop-filter:blur(10px);transition:.3s;display:grid;place-items:center;padding:0}
 .sound:hover{background:rgba(209,190,255,.25);border-color:#fff}
 .heart-wrap{width:min(94vw,560px);margin:34px auto 0}
@@ -73,7 +73,7 @@ footer{padding:28px;text-align:center;color:#8f829f;font: .65rem Arial,sans-seri
 .tile img{width:100%;height:100%;object-fit:cover;display:block}
 .tile.empty{cursor:default;display:grid;place-items:center}
 .tile.gap{visibility:hidden;pointer-events:none}
-#lightbox{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:20px;background:rgba(9,8,18,.93);backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;cursor:pointer}
+#lightbox{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:20px;background:rgba(28,18,56,.94);backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;cursor:pointer}
 #lightbox.open{opacity:1;visibility:visible}
 #lightbox figure{margin:0;text-align:center;max-width:min(94vw,820px);transform:scale(.55);transition:transform .5s cubic-bezier(.2,.9,.3,1.15)}
 #lightbox.open figure{transform:scale(1)}
@@ -81,18 +81,23 @@ footer{padding:28px;text-align:center;color:#8f829f;font: .65rem Arial,sans-seri
 #lightbox figcaption{margin-top:14px;font-style:italic;color:#f4eaff;font-size:1.05rem;line-height:1.6}
 .lb-x{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(238,228,255,.5);background:rgba(255,255,255,.08);color:#fff;font-size:1.1rem;cursor:pointer;padding:0}
 body.locked{overflow:hidden}
-#lock{position:fixed;inset:0;z-index:100;display:grid;place-items:center;text-align:center;padding:24px;background:radial-gradient(ellipse at 50% 70%,#46366a 0%,#17132b 45%,#090812 100%);transition:opacity 1.2s,visibility 1.2s;overflow-y:auto}
+#lock{position:fixed;inset:0;z-index:100;display:grid;place-items:center;text-align:center;padding:24px;background:linear-gradient(180deg,rgba(40,25,85,.22),rgba(40,25,85,.55)),url("assets/theme-bg.jpg") center/cover #2a1f55;transition:opacity 1.2s,visibility 1.2s;overflow-y:auto}
 #lock.gone{opacity:0;visibility:hidden;pointer-events:none}
 #lock h2{font-size:clamp(2rem,7vw,4rem);margin:14px 0 8px}
 .count{display:flex;gap:clamp(10px,3vw,26px);justify-content:center;margin:30px 0 10px}
 .count div{min-width:62px}
 .count b{display:block;font:400 clamp(2.2rem,9vw,4.6rem)/1 Georgia,serif;color:#fffdf8}
-.count span{font:600 .6rem Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:#c6b7e9}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+.count span{font:600 .6rem Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:#ffd0e6}
+#lock .scene-inner{text-shadow:0 2px 18px rgba(30,15,60,.75)}
+.petals-fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:120}
+.petal{position:absolute;top:-30px;width:12px;height:16px;border-radius:70% 0 70% 0;background:linear-gradient(135deg,#ffe0ee,#ff8fbd);opacity:.8;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(var(--dx),112vh,0) rotate(540deg)}}
+@media(prefers-reduced-motion:reduce){.petals-fx{display:none}*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div id="progress"></div>
+<div class="petals-fx" id="petalsFx" aria-hidden="true"></div>
 
 <!-- Countdown lock screen -->
 <div id="lock">
@@ -100,7 +105,7 @@ body.locked{overflow:hidden}
     <div class="plumeria" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b></b></div>
     <div class="kicker">A little film for Kanmani</div>
     <h2 id="lockTitle">Not just yet…</h2>
-    <p id="lockText">Something is waiting for you on December 25th, at 12:30 AM.</p>
+    <p id="lockText">Something is waiting for you on December 26th, at 12:30 AM.</p>
     <div class="count" id="count">
       <div><b id="cd">00</b><span>Days</span></div>
       <div><b id="ch">00</b><span>Hours</span></div>
@@ -270,8 +275,8 @@ document.addEventListener('visibilitychange',()=>{
 });
 
 /* ---- Countdown lock ---- */
-/* Opens December 25, 2026 at 12:30 AM Sri Lanka time (+05:30). Change the date/time here if needed. */
-const OPEN_AT=new Date('2026-12-25T00:30:00+05:30').getTime();
+/* Opens December 26, 2026 at 12:30 AM Sri Lanka time (+05:30). Change the date/time here if needed. */
+const OPEN_AT=new Date('2026-12-26T00:30:00+05:30').getTime();
 const lock=document.getElementById('lock');
 const openBtn=document.getElementById('openBtn');
 const preview=location.search.indexOf('preview')!==-1; /* add ?preview to the link to skip the lock while testing */
@@ -362,6 +367,22 @@ const HEART_MASK=[0,1,1,0,1,1,0, 1,1,1,1,1,1,1, 0,1,1,1,1,1,0, 0,0,1,1,1,0,0, 0,
   function closeLB(){lb.classList.remove('open');lb.setAttribute('aria-hidden','true');}
   lb.addEventListener('click',closeLB);
   document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLB();});
+})();
+
+/* ---- Falling petals ---- */
+(function(){
+  const box=document.getElementById('petalsFx');
+  for(let i=0;i<22;i++){
+    const d=document.createElement('span');d.className='petal';
+    const sz=8+Math.random()*10;
+    d.style.left=Math.random()*100+'%';
+    d.style.width=sz+'px';d.style.height=(sz*1.3)+'px';
+    d.style.setProperty('--dx',(Math.random()*160-80)+'px');
+    d.style.animationDuration=(9+Math.random()*10)+'s';
+    d.style.animationDelay=(-Math.random()*18)+'s';
+    d.style.opacity=(.45+Math.random()*.45);
+    box.appendChild(d);
+  }
 })();
 
 /* ---- Visuals ---- */
