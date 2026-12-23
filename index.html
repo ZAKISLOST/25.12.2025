@@ -115,7 +115,7 @@ body.locked{overflow:hidden}
     <div class="plumeria" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b></b></div>
     <div class="kicker">A little film for Kanmani</div>
     <h2 id="lockTitle">Not just yet…</h2>
-    <p id="lockText">Something is waiting for you on December 26th, at 12:30 AM.</p>
+    <p id="lockText">Something is waiting for you on December 25th, at 12:30 AM.</p>
     <div class="count" id="count">
       <div><b id="cd">00</b><span>Days</span></div>
       <div><b id="ch">00</b><span>Hours</span></div>
@@ -300,8 +300,8 @@ document.addEventListener('visibilitychange',()=>{
 });
 
 /* ---- Countdown lock ---- */
-/* Opens December 26, 2026 at 12:30 AM Sri Lanka time (+05:30). Change the date/time here if needed. */
-const OPEN_AT=new Date('2026-12-26T00:30:00+05:30').getTime();
+/* Opens December 25, 2026 at 12:30 AM Sri Lanka time (+05:30). Change the date/time here if needed. */
+const OPEN_AT=new Date('2026-12-25T00:30:00+05:30').getTime();
 const lock=document.getElementById('lock');
 const openBtn=document.getElementById('openBtn');
 const preview=location.search.indexOf('preview')!==-1; /* add ?preview to the link to skip the lock while testing */
@@ -311,7 +311,7 @@ let ready=false;
 function showReady(){
   if(ready)return;ready=true;
   document.getElementById('lockTitle').textContent="It's time.";
-  document.getElementById('lockText').textContent='Happy anniversary of the night we met, Kanmani.';
+  document.getElementById('lockText').textContent='One year since the night I first saw you, Kanmani.';
   document.getElementById('count').style.display='none';
   document.getElementById('lockHint').textContent='Best with sound on 🎧';
   openBtn.style.display='inline-block';
